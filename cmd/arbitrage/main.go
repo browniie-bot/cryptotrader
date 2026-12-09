@@ -53,7 +53,7 @@ func GetPriceList(base string, quote string, exchanges []string) []ExchangePrice
 }
 
 func FindChannelByName(rtm *slack.RTM, name string) *slack.Channel {
-	chs, err := rtm.GetChannels(true)
+	chs, _, err := rtm.GetConversations(&slack.GetConversationsParameters{ExcludeArchived: true, Limit: 200})
 	if err != nil {
 		return nil
 	}
